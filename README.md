@@ -43,49 +43,90 @@ Você deverá executar o arquivo **Script Filmes.sql** em seu banco de dados SQL
 Você deverá criar diversas consultas, com o objetivo de retornar os dados a seguir. Abaixo de cada pedido tem o retorno esperado. O seu retorno deve ser igual ao da imagem.
 
 ## 1 - Buscar o nome e ano dos filmes
-
+```sql
+SELECT Nome, Ano FROM Filmes;
+```
 ![Exercicio 1](Imagens/1.png)
 
 ## 2 - Buscar o nome e ano dos filmes, ordenados por ordem crescente pelo ano
-
+```sql
+SELECT Nome, Ano FROM Filmes ORDER BY Ano ASC;
+```
 ![Exercicio 2](Imagens/2.png)
 
 ## 3 - Buscar pelo filme de volta para o futuro, trazendo o nome, ano e a duração
+```sql
+SELECT Nome, Ano, Duracao FROM Filmes WHERE Nome = 'de volta para o futuro';
 
+SELECT Nome, Ano, Duracao FROM Filmes WHERE Nome LIKE '%de volta para o futuro%';
+```
 ![Exercicio 3](Imagens/3.png)
 
 ## 4 - Buscar os filmes lançados em 1997
-
+```sql
+SELECT * FROM Filmes WHERE Ano = 1997;
+```
 ![Exercicio 4](Imagens/4.png)
 
 ## 5 - Buscar os filmes lançados APÓS o ano 2000
-
+```sql
+SELECT * FROM Filmes WHERE Ano > 2000;
+```
 ![Exercicio 5](Imagens/5.png)
 
 ## 6 - Buscar os filmes com a duracao maior que 100 e menor que 150, ordenando pela duracao em ordem crescente
+```sql
+SELECT * FROM Filmes WHERE Duracao BETWEEN 100 AND 150 ORDER BY Duracao ASC;
 
+SELECT * FROM Filmes WHERE Duracao >= 100 AND Duracao <= 150 ORDER BY Duracao ASC;
+```
 ![Exercicio 6](Imagens/6.png)
 
-## 7 - Buscar a quantidade de filmes lançadas no ano, agrupando por ano, ordenando pela duracao em ordem decrescente
-
+## 7 - Buscar a quantidade de filmes lançadas no ano, agrupando por ano, ordenando pela quantidade em ordem decrescente
+```sql
+SELECT Ano, COUNT(*) Quantidade FROM Filmes GROUP BY Ano ORDER BY Quantidade DESC;
+```
 ![Exercicio 7](Imagens/7.png)
 
 ## 8 - Buscar os Atores do gênero masculino, retornando o PrimeiroNome, UltimoNome
-
+```sql
+SELECT PrimeiroNome, UltimoNome FROM Atores WHERE Genero = 'M';
+```
 ![Exercicio 8](Imagens/8.png)
 
 ## 9 - Buscar os Atores do gênero feminino, retornando o PrimeiroNome, UltimoNome, e ordenando pelo PrimeiroNome
-
+```sql
+SELECT PrimeiroNome, UltimoNome FROM Atores WHERE Genero = 'F' ORDER BY PrimeiroNome ASC;
+```
 ![Exercicio 9](Imagens/9.png)
 
 ## 10 - Buscar o nome do filme e o gênero
+```sql
+# Somente filmes com genero
+SELECT F.Nome, G.Genero FROM Filmes F 
+JOIN FilmesGenero FG ON FG.IdFilme = F.Id
+JOIN Generos G ON FG.IdGenero = G.Id;
 
+# Todos os filmes, inclusive sem gênero
+SELECT F.Nome, G.Genero FROM Filmes F 
+LEFT JOIN FilmesGenero FG ON FG.IdFilme = F.Id
+LEFT JOIN Generos G ON FG.IdGenero = G.Id;
+```
 ![Exercicio 10](Imagens/10.png)
 
 ## 11 - Buscar o nome do filme e o gênero do tipo "Mistério"
-
+```sql
+SELECT F.Nome, G.Genero FROM Filmes F 
+JOIN FilmesGenero FG ON FG.IdFilme = F.Id
+JOIN Generos G ON FG.IdGenero = G.Id
+WHERE G.Genero = 'Mistério';
+```
 ![Exercicio 11](Imagens/11.png)
 
 ## 12 - Buscar o nome do filme e os atores, trazendo o PrimeiroNome, UltimoNome e seu Papel
-
+```sql
+SELECT F.Nome, A.PrimeiroNome, A.UltimoNome, EF.Papel FROM Filmes F
+JOIN ElencoFilme EF ON F.Id = EF.IdFilme
+JOIN Atores A ON A.Id = EF.IdAtor;
+```
 ![Exercicio 12](Imagens/12.png)
